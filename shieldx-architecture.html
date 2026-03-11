@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShieldX — How It Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0b0d;--bg2:#111318;--bg3:#181c24;--border:#1e2330;--border2:#2a3040;
+  --text:#e2e8f0;--muted:#64748b;--accent:#00d4aa;--accent2:#0891b2;
+  --red:#f43f5e;--orange:#fb923c;--yellow:#fbbf24;--green:#34d399;--purple:#a78bfa;
+  --font-mono:'Space Mono',monospace;--font-body:'DM Sans',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;padding:40px 20px;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:var(--font-mono);}
+.container{max-width:960px;margin:0 auto;}
+
+/* Header */
+.hero{text-align:center;margin-bottom:60px;}
+.hero-logo{font-size:48px;color:var(--accent);margin-bottom:12px;}
+.hero h1{font-size:32px;letter-spacing:-0.03em;margin-bottom:8px;}
+.hero p{color:var(--muted);font-size:16px;}
+
+/* Section */
+.section{margin-bottom:56px;}
+.section-title{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* Flow diagram */
+.flow{display:flex;align-items:center;gap:0;overflow-x:auto;padding:8px 0;margin-bottom:32px;}
+.flow-step{flex-shrink:0;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;min-width:130px;text-align:center;}
+.flow-step .icon{font-size:24px;margin-bottom:6px;}
+.flow-step .label{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text);}
+.flow-step .sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.flow-arrow{color:var(--muted);font-size:20px;padding:0 8px;flex-shrink:0;}
+.flow-step.highlight{border-color:var(--accent);background:rgba(0,212,170,0.06);}
+.flow-step.danger{border-color:var(--red);background:rgba(244,63,94,0.06);}
+
+/* Architecture boxes */
+.arch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px;}
+.arch-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;}
+.arch-box h3{font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.arch-box.frontend h3{color:#61dafb;}
+.arch-box.backend h3{color:var(--green);}
+.arch-box.database h3{color:var(--purple);}
+.arch-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:13px;}
+.arch-item .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.dot-blue{background:#61dafb;}
+.dot-green{background:var(--green);}
+.dot-purple{background:var(--purple);}
+
+/* Request lifecycle */
+.lifecycle{display:flex;flex-direction:column;gap:0;}
+.lc-row{display:flex;align-items:stretch;gap:0;}
+.lc-step{flex:1;background:var(--bg2);border:1px solid var(--border);padding:14px 18px;position:relative;}
+.lc-step:not(:last-child){border-right:none;}
+.lc-step:first-child{border-radius:8px 0 0 8px;}
+.lc-step:last-child{border-radius:0 8px 8px 0;}
+.lc-num{font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-bottom:4px;}
+.lc-title{font-family:var(--font-mono);font-size:12px;font-weight:700;margin-bottom:4px;}
+.lc-desc{font-size:12px;color:var(--muted);}
+.lc-gap{width:100%;height:1px;background:var(--border);margin:0;}
+
+/* Role table */
+.role-table{width:100%;border-collapse:collapse;font-size:13px;}
+.role-table th{text-align:left;padding:10px 16px;font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+.role-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top;}
+.role-table tr:last-child td{border-bottom:none;}
+.badge{display:inline-flex;padding:2px 8px;border-radius:100px;font-size:11px;font-family:var(--font-mono);font-weight:700;}
+.badge-owner{background:rgba(0,212,170,0.12);color:var(--accent);}
+.badge-admin{background:rgba(139,92,246,0.12);color:var(--purple);}
+.badge-mod{background:rgba(251,191,36,0.12);color:var(--yellow);}
+.badge-viewer{background:rgba(100,116,139,0.12);color:var(--muted);}
+
+/* Risk algo */
+.algo{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:24px;}
+.algo-formula{font-family:var(--font-mono);font-size:14px;color:var(--accent);background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:16px;margin:16px 0;text-align:center;}
+.algo-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.algo-step{background:var(--bg3);border-radius:6px;padding:14px;}
+.algo-step .num{font-family:var(--font-mono);font-size:10px;color:var(--accent);margin-bottom:4px;}
+.algo-step .title{font-size:13px;font-weight:600;margin-bottom:4px;}
+.algo-step .desc{font-size:12px;color:var(--muted);}
+
+/* Risk levels */
+.risk-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
+.risk-level{background:var(--bg3);border-radius:6px;padding:12px;text-align:center;}
+.risk-level .score{font-family:var(--font-mono);font-size:20px;font-weight:700;margin-bottom:4px;}
+.risk-level .name{font-size:11px;font-family:var(--font-mono);text-transform:uppercase;}
+
+/* Social flow */
+.social-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px;}
+.social-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;}
+.social-card .icon{font-size:22px;margin-bottom:6px;}
+.social-card .name{font-family:var(--font-mono);font-size:11px;font-weight:700;}
+.social-card .detail{font-size:10px;color:var(--muted);margin-top:3px;}
+
+/* Plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.plan{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;}
+.plan.pro{border-color:var(--accent);}
+.plan-name{font-family:var(--font-mono);font-size:16px;font-weight:700;margin-bottom:4px;}
+.plan-price{font-size:24px;font-family:var(--font-mono);color:var(--accent);margin-bottom:12px;}
+.plan-feature{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;gap:6px;}
+.plan-feature::before{content:'✓';color:var(--accent);flex-shrink:0;}
+
+/* Middleware chain */
+.chain{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.chain-item{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--bg2);}
+.chain-item:last-child{border-bottom:none;}
+.chain-item:hover{background:var(--bg3);}
+.chain-num{width:24px;height:24px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);flex-shrink:0;}
+.chain-name{font-family:var(--font-mono);font-size:12px;font-weight:700;min-width:160px;}
+.chain-desc{font-size:12px;color:var(--muted);}
+.chain-badge{margin-left:auto;font-size:10px;padding:2px 8px;border-radius:100px;font-family:var(--font-mono);flex-shrink:0;}
+.cb-security{background:rgba(244,63,94,0.1);color:var(--red);}
+.cb-auth{background:rgba(0,212,170,0.1);color:var(--accent);}
+.cb-data{background:rgba(139,92,246,0.1);color:var(--purple);}
+
+/* Callout */
+.callout{background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.2);border-radius:8px;padding:16px 20px;font-size:13px;color:var(--text);margin-top:16px;}
+.callout strong{color:var(--accent);}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.section{animation:fadeIn 0.4s ease both;}
+.section:nth-child(2){animation-delay:0.05s}
+.section:nth-child(3){animation-delay:0.1s}
+.section:nth-child(4){animation-delay:0.15s}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-logo">⬡</div>
+    <h1>How ShieldX Works</h1>
+    <p>A complete walkthrough of the architecture, data flow, and every system</p>
+  </div>
+
+  <!-- 1. Big Picture -->
+  <div class="section">
+    <div class="section-title">01 — Big Picture</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="icon">🌐</div>
+        <div class="label">Social Media</div>
+        <div class="sub">YouTube, Reddit<br/>Twitter, FB, IG</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step highlight">
+        <div class="icon">⬡</div>
+        <div class="label">ShieldX Backend</div>
+        <div class="sub">Node.js + Express</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="icon">🤖</div>
+        <div class="label">AI Moderation</div>
+        <div class="sub">Toxicity scoring</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="icon">🗄️</div>
+        <div class="label">MongoDB</div>
+        <div class="sub">Store results</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step danger">
+        <div class="icon">⚠</div>
+        <div class="label">Flag / Alert</div>
+        <div class="sub">Offender updated</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step highlight">
+        <div class="icon">📊</div>
+        <div class="label">Dashboard</div>
+        <div class="sub">React frontend</div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>In plain English:</strong> ShieldX connects to your social media accounts, pulls comments automatically on a schedule, runs every comment through an AI toxicity scorer, stores the results, builds a risk profile for repeat offenders, and shows everything in your dashboard so your team can review and take action.
+    </div>
+  </div>
+
+  <!-- 2. Tech Stack -->
+  <div class="section">
+    <div class="section-title">02 — Tech Stack</div>
+    <div class="arch">
+      <div class="arch-box frontend">
+        <h3>Frontend</h3>
+        <div class="arch-item"><div class="dot dot-blue"></div><div><strong>React 18 + Vite</strong> — UI framework</div></div>
+        <div class="arch-item"><div class="dot dot-blue"></div><div><strong>React Router</strong> — page navigation</div></div>
+        <div class="arch-item"><div class="dot dot-blue"></div><div><strong>Recharts</strong> — dashboard charts</div></div>
+        <div class="arch-item"><div class="dot dot-blue"></div><div><strong>Axios</strong> — HTTP calls to backend</div></div>
+        <div class="arch-item"><div class="dot dot-blue"></div><div><strong>Context API</strong> — auth state</div></div>
+      </div>
+      <div class="arch-box backend">
+        <h3>Backend</h3>
+        <div class="arch-item"><div class="dot dot-green"></div><div><strong>Node.js + Express</strong> — API server</div></div>
+        <div class="arch-item"><div class="dot dot-green"></div><div><strong>JWT</strong> — authentication tokens</div></div>
+        <div class="arch-item"><div class="dot dot-green"></div><div><strong>Mongoose</strong> — MongoDB ODM</div></div>
+        <div class="arch-item"><div class="dot dot-green"></div><div><strong>Helmet + Rate Limit</strong> — security</div></div>
+        <div class="arch-item"><div class="dot dot-green"></div><div><strong>Winston</strong> — structured logging</div></div>
+      </div>
+      <div class="arch-box database">
+        <h3>Database</h3>
+        <div class="arch-item"><div class="dot dot-purple"></div><div><strong>Organization</strong> — tenants</div></div>
+        <div class="arch-item"><div class="dot dot-purple"></div><div><strong>User</strong> — team members</div></div>
+        <div class="arch-item"><div class="dot dot-purple"></div><div><strong>Comment</strong> — moderated content</div></div>
+        <div class="arch-item"><div class="dot dot-purple"></div><div><strong>Offender</strong> — risk profiles</div></div>
+        <div class="arch-item"><div class="dot dot-purple"></div><div><strong>SocialAccount</strong> — credentials</div></div>
+        <div class="arch-item"><div class="dot dot-purple"></div><div><strong>AuditLog</strong> — action history</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Comment Lifecycle -->
+  <div class="section">
+    <div class="section-title">03 — What Happens to Every Comment</div>
+    <div class="lifecycle">
+      <div class="lc-row">
+        <div class="lc-step">
+          <div class="lc-num">STEP 1</div>
+          <div class="lc-title">Comment Arrives</div>
+          <div class="lc-desc">Via social media fetcher (scheduled/manual) or direct API ingestion using your org's API key</div>
+        </div>
+        <div class="lc-step">
+          <div class="lc-num">STEP 2</div>
+          <div class="lc-title">Deduplication</div>
+          <div class="lc-desc">External ID checked — already-seen comments are skipped to avoid double-processing</div>
+        </div>
+        <div class="lc-step">
+          <div class="lc-num">STEP 3</div>
+          <div class="lc-title">AI Moderation</div>
+          <div class="lc-desc">Content passed to the active strategy (Mock or Perspective API) — returns a 0–1 toxicity score + categories</div>
+        </div>
+      </div>
+      <div class="lc-gap"></div>
+      <div class="lc-row">
+        <div class="lc-step">
+          <div class="lc-num">STEP 4</div>
+          <div class="lc-title">Auto Status</div>
+          <div class="lc-desc">Score ≥ threshold → "flagged". Score below → "approved". Threshold is configurable per org in Settings</div>
+        </div>
+        <div class="lc-step">
+          <div class="lc-num">STEP 5</div>
+          <div class="lc-title">Saved to DB</div>
+          <div class="lc-desc">Comment stored with full moderation metadata: score, categories, strategy used, timestamp</div>
+        </div>
+        <div class="lc-step">
+          <div class="lc-num">STEP 6</div>
+          <div class="lc-title">Offender Updated</div>
+          <div class="lc-desc">Author's risk profile recalculated using time-decay algorithm. Risk level assigned: low / medium / high / critical</div>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Moderator action:</strong> Your team sees flagged comments in the Comments page and can manually <strong>Approve</strong> or <strong>Remove</strong> them. Every action is logged in the AuditLog with who did it and when.
+    </div>
+  </div>
+
+  <!-- 4. Risk Score -->
+  <div class="section">
+    <div class="section-title">04 — How Offender Risk Scores Work</div>
+    <div class="algo">
+      <p style="font-size:14px;margin-bottom:12px;">Every time a user posts a flagged comment, their risk score is recalculated. Recent violations count more than old ones — this is the <strong>time-decay algorithm</strong>:</p>
+      <div class="algo-formula">
+        Risk Score = min( Σ (toxicity × 0.5^(ageDays/30)) / 3 × 100, 100 )
+      </div>
+      <div class="algo-steps">
+        <div class="algo-step">
+          <div class="num">HOW IT WORKS</div>
+          <div class="title">Exponential Decay</div>
+          <div class="desc">A comment's weight halves every 30 days. A toxic comment from yesterday matters much more than one from 3 months ago.</div>
+        </div>
+        <div class="algo-step">
+          <div class="num">WHY THIS MATTERS</div>
+          <div class="title">Reformed Users</div>
+          <div class="desc">Users who stop bad behaviour naturally drop in risk over time without manual intervention.</div>
+        </div>
+      </div>
+      <div class="risk-levels">
+        <div class="risk-level"><div class="score" style="color:var(--green)">0–24</div><div class="name" style="color:var(--green)">Low</div></div>
+        <div class="risk-level"><div class="score" style="color:var(--yellow)">25–49</div><div class="name" style="color:var(--yellow)">Medium</div></div>
+        <div class="risk-level"><div class="score" style="color:var(--orange)">50–74</div><div class="name" style="color:var(--orange)">High</div></div>
+        <div class="risk-level"><div class="score" style="color:var(--red)">75–100</div><div class="name" style="color:var(--red)">Critical</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Security Middleware -->
+  <div class="section">
+    <div class="section-title">05 — Security Middleware Chain (Every Request)</div>
+    <div class="chain">
+      <div class="chain-item"><div class="chain-num">1</div><div class="chain-name">Helmet</div><div class="chain-desc">Sets 15+ security HTTP headers (XSS protection, content-type sniffing, etc.)</div><div class="chain-badge cb-security">Security</div></div>
+      <div class="chain-item"><div class="chain-num">2</div><div class="chain-name">CORS</div><div class="chain-desc">Only allows requests from your frontend origin — blocks other domains</div><div class="chain-badge cb-security">Security</div></div>
+      <div class="chain-item"><div class="chain-num">3</div><div class="chain-name">Rate Limiter</div><div class="chain-desc">100 req/15min globally · 20 req/15min on auth routes — prevents brute force</div><div class="chain-badge cb-security">Security</div></div>
+      <div class="chain-item"><div class="chain-num">4</div><div class="chain-name">Request Tracer</div><div class="chain-desc">Attaches a UUID to every request for log correlation across the system</div><div class="chain-badge cb-data">Logging</div></div>
+      <div class="chain-item"><div class="chain-num">5</div><div class="chain-name">Mongo Sanitize</div><div class="chain-desc">Strips $ and . from inputs — prevents NoSQL injection attacks</div><div class="chain-badge cb-security">Security</div></div>
+      <div class="chain-item"><div class="chain-num">6</div><div class="chain-name">XSS Clean</div><div class="chain-desc">Strips malicious HTML/script tags from all request body fields</div><div class="chain-badge cb-security">Security</div></div>
+      <div class="chain-item"><div class="chain-num">7</div><div class="chain-name">JWT Auth</div><div class="chain-desc">Verifies Bearer token, loads user + org, rejects expired/invalid tokens</div><div class="chain-badge cb-auth">Auth</div></div>
+      <div class="chain-item"><div class="chain-num">8</div><div class="chain-name">Tenant Isolation</div><div class="chain-desc">Ensures every DB query is scoped to the user's org — no cross-tenant data leaks</div><div class="chain-badge cb-auth">Auth</div></div>
+      <div class="chain-item"><div class="chain-num">9</div><div class="chain-name">Role Check</div><div class="chain-desc">owner → admin → moderator → viewer hierarchy enforced per route</div><div class="chain-badge cb-auth">Auth</div></div>
+      <div class="chain-item"><div class="chain-num">10</div><div class="chain-name">Global Error Handler</div><div class="chain-desc">Catches all errors, transforms them into clean JSON responses, logs with context</div><div class="chain-badge cb-data">System</div></div>
+    </div>
+  </div>
+
+  <!-- 6. Social Media -->
+  <div class="section">
+    <div class="section-title">06 — Social Media Integration</div>
+    <div class="social-grid">
+      <div class="social-card"><div class="icon">▶</div><div class="name">YouTube</div><div class="detail">Google API v3<br/>Channel comments</div></div>
+      <div class="social-card"><div class="icon">🤖</div><div class="name">Reddit</div><div class="detail">OAuth2 client<br/>Subreddit comments</div></div>
+      <div class="social-card"><div class="icon">✕</div><div class="name">Twitter/X</div><div class="detail">v2 API<br/>Mentions & replies</div></div>
+      <div class="social-card"><div class="icon">f</div><div class="name">Facebook</div><div class="detail">Graph API<br/>Page comments</div></div>
+      <div class="social-card"><div class="icon">◈</div><div class="name">Instagram</div><div class="detail">Graph API<br/>Post comments</div></div>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="icon">⏰</div><div class="label">Scheduler</div><div class="sub">Ticks every 60s</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="icon">🔍</div><div class="label">Check Interval</div><div class="sub">Is fetch due?</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step highlight"><div class="icon">📥</div><div class="label">Platform Fetcher</div><div class="sub">Calls platform API</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="icon">🔄</div><div class="label">Deduplicate</div><div class="sub">Skip seen IDs</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step highlight"><div class="icon">🤖</div><div class="label">Moderate All</div><div class="sub">AI scores each</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step danger"><div class="icon">💾</div><div class="label">Save + Flag</div><div class="sub">Update offenders</div></div>
+    </div>
+    <div class="callout">
+      <strong>Manual fetch:</strong> Click "Fetch Now" on any connected account → runs immediately in the background → results appear in Comments within seconds.<br/><br/>
+      <strong>Auto fetch:</strong> The background scheduler checks every 60 seconds which accounts are due for a fetch based on your configured interval (e.g. every 30 minutes).
+    </div>
+  </div>
+
+  <!-- 7. Roles -->
+  <div class="section">
+    <div class="section-title">07 — Team Roles & Permissions</div>
+    <table class="role-table">
+      <thead><tr><th>Role</th><th>Who It's For</th><th>What They Can Do</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-owner">owner</span></td>
+          <td>Org founder</td>
+          <td>Everything — settings, billing, plan upgrades, invite anyone, ban/unban</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-admin">admin</span></td>
+          <td>Team manager</td>
+          <td>Invite moderators/viewers, update settings, connect social accounts, unban offenders</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-mod">moderator</span></td>
+          <td>Day-to-day moderator</td>
+          <td>Review comments (approve/remove), ban offenders, trigger social fetches</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-viewer">viewer</span></td>
+          <td>Read-only stakeholder</td>
+          <td>View dashboard, comments, offenders — no actions</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 8. Plans -->
+  <div class="section">
+    <div class="section-title">08 — Subscription Plans</div>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0<span style="font-size:14px;color:var(--muted)">/mo</span></div>
+        <div class="plan-feature">1,000 comments / month</div>
+        <div class="plan-feature">Mock AI moderation</div>
+        <div class="plan-feature">Basic dashboard</div>
+        <div class="plan-feature">1 social account</div>
+      </div>
+      <div class="plan pro">
+        <div class="plan-name" style="color:var(--accent)">Pro</div>
+        <div class="plan-price">$49<span style="font-size:14px;color:var(--muted)">/mo</span></div>
+        <div class="plan-feature">50,000 comments / month</div>
+        <div class="plan-feature">Perspective AI + custom threshold</div>
+        <div class="plan-feature">Full analytics + CSV export</div>
+        <div class="plan-feature">10 team members</div>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">$199<span style="font-size:14px;color:var(--muted)">/mo</span></div>
+        <div class="plan-feature">Unlimited comments</div>
+        <div class="plan-feature">Custom AI strategy</div>
+        <div class="plan-feature">SLA guarantee</div>
+        <div class="plan-feature">Unlimited team seats</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:16px;">
+      <strong>Usage enforcement:</strong> Every comment processed increments a monthly counter in the UsageLog collection. When the counter hits the plan limit, the API returns a 429 error telling users to upgrade. Enterprise orgs bypass this check entirely.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{"level":"warn","message":"MongoDB disconnected. Attempting reconnect...","service":"shieldx-backend","timestamp":"2026-03-02 15:28:21"}
+{"level":"info","message":"MongoDB connected: localhost","service":"shieldx-backend","timestamp":"2026-03-02 15:31:26"}
+{"level":"info","message":"MongoDB connected: localhost","service":"shieldx-backend","timestamp":"2026-03-02 15:32:03"}
+{"level":"info","message":"MongoDB connected: localhost","service":"shieldx-backend","timestamp":"2026-03-02 15:32:54"}
+{"level":"info","message":"[Scheduler] Starting background fetch scheduler (60s tick)","service":"shieldx-backend","timestamp":"2026-03-02 15:32:54"}
+{"level":"info","message":"ShieldX backend running on port 5001 [development]","service":"shieldx-backend","timestamp":"2026-03-02 15:32:54"}
+{"level":"info","message":"New org registered: windows-52f744","service":"shieldx-backend","timestamp":"2026-03-02 15:33:13"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-02 15:36:05"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-02 15:36:06"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-02 15:36:07"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-02 15:36:07"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-02 15:36:08"}
+{"level":"info","message":"MongoDB connected: localhost","service":"shieldx-backend","timestamp":"2026-03-06 21:18:49"}
+{"level":"info","message":"[Scheduler] Starting background fetch scheduler (60s tick)","service":"shieldx-backend","timestamp":"2026-03-06 21:18:49"}
+{"level":"info","message":"ShieldX backend running on port 5001 [development]","service":"shieldx-backend","timestamp":"2026-03-06 21:18:49"}
+{"level":"info","message":"New org registered: mac-ff3f85","service":"shieldx-backend","timestamp":"2026-03-06 21:19:32"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-06 21:29:11"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-06 21:29:12"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-06 21:29:12"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-06 21:29:12"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-06 21:29:13"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-06 21:29:13"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-06 21:29:13"}
+{"level":"error","message":"[Social] Fetch job failed for instagram: Instagram media fetch failed: Invalid OAuth access token - Cannot parse access token","service":"shieldx-backend","timestamp":"2026-03-06 21:29:14"}
+{"level":"info","message":"[Billing] createSubscription stub: org=69aaf78c9ff6ab1e7d067699, plan=pro","service":"shieldx-backend","timestamp":"2026-03-06 21:30:06"}
+{"level":"info","message":"[Billing] cancelSubscription stub: org=69aaf78c9ff6ab1e7d067699","service":"shieldx-backend","timestamp":"2026-03-06 21:30:10"}
+{"level":"info","message":"MongoDB connected: localhost","service":"shieldx-backend","timestamp":"2026-03-06 21:41:32"}
+{"level":"info","message":"[Scheduler] Starting background fetch scheduler (60s tick)","service":"shieldx-backend","timestamp":"2026-03-06 21:41:32"}
+{"level":"info","message":"ShieldX backend running on port 5001 [development]","service":"shieldx-backend","timestamp":"2026-03-06 21:41:32"}
+{"level":"info","message":"New org registered: jas-4a4951","service":"shieldx-backend","timestamp":"2026-03-06 21:41:35"}
+{"level":"error","message":"Invalid credentials.","method":"POST","path":"/api/auth/login","requestId":"6b31742a-ab05-49ea-b09b-3caa515d1b34","service":"shieldx-backend","stack":"Error: Invalid credentials.\n    at exports.login (/Users/home/Downloads/shieldx/backend/src/controllers/auth.controller.js:78:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","statusCode":401,"timestamp":"2026-03-06 21:41:49"}
+{"level":"error","message":"Invalid credentials.","method":"POST","path":"/api/auth/login","requestId":"c3e8b1f2-952d-47a9-a36d-d0dacac5cc3c","service":"shieldx-backend","stack":"Error: Invalid credentials.\n    at exports.login (/Users/home/Downloads/shieldx/backend/src/controllers/auth.controller.js:78:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","statusCode":401,"timestamp":"2026-03-06 21:42:24"}
+{"level":"info","message":"MongoDB connected: localhost","service":"shieldx-backend","timestamp":"2026-03-09 18:33:28"}
+{"level":"info","message":"[Scheduler] Starting background fetch scheduler (60s tick)","service":"shieldx-backend","timestamp":"2026-03-09 18:33:28"}
+{"level":"info","message":"ShieldX backend running on port 5001 [development]","service":"shieldx-backend","timestamp":"2026-03-09 18:33:28"}
